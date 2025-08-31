@@ -1,12 +1,71 @@
-# React + Vite
+Weather App 🌤️
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React-based weather application that shows current weather information for any city using the Open-Meteo API, along with dynamic, natural-language advice messages.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Search weather by city name.
 
-## Expanding the ESLint configuration
+Displays temperature, humidity, wind speed, and weather icon.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Dynamic advice messages that change randomly based on weather:
+
+Rain → "Take an umbrella ☔"
+
+Sunny → "Perfect day for a walk ☀️"
+
+Snow → "Wear warm clothes ❄️"
+
+Cloudy → "Might want a light jacket 🌥️"
+
+Drizzle → "Stay dry ☔"
+
+## Loading state while fetching weather.
+
+Enter key or search button triggers the search.
+
+Fully responsive design for mobile and desktop.
+
+## Demo   
+
+https://weatherajkal.vercel.app/
+
+## Technologies Used
+
+React – Frontend UI framework
+
+Open-Meteo API – Free weather data
+
+CSS / Flexbox – Responsive styling
+
+JavaScript – Dynamic logic for advice messages
+
+## How It Works
+
+User types a city name in the search bar.
+
+App fetches city coordinates via Open-Meteo Geocoding API.
+
+Using the coordinates, current weather is fetched via Open-Meteo Forecast API.
+
+Weather code is mapped to:
+
+Icon (sun, cloud, rain, snow, drizzle)
+
+Advice category (rainy, sunny, cloudy, snowy, drizzle)
+
+A random advice message from the selected category is displayed.
+
+## Future Improvements
+
+Add 7-day weather forecast.
+
+Include temperature unit toggle (Celsius / Fahrenheit).
+
+Add search history for quick access.
+
+Implement voice-based queries using a lightweight LLM or local AI.
+
+## License
+
+This project is open source and available under the MIT License.
