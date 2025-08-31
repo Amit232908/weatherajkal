@@ -1,0 +1,181 @@
+/* ----------------------------
+   MAIN WEATHER CARD CONTAINER
+-----------------------------*/
+.weather {
+  place-self: center;        /* Centers the card in a CSS grid */
+  padding: 40px;             
+  border-radius: 15px;       
+  background-image: linear-gradient(45deg, #00dbde, #ad0ae4);
+  /* Optional alternative gradient:
+     background-image: linear-gradient(45deg, #00dbde, #fc00ff); */
+  display: flex;
+  flex-direction: column;    
+  align-items: center;       
+  width: 350px;              
+  max-width: 90vw;           /* Makes card responsive on small screens */
+  min-height: 550px;         /* Ensures card has a minimum height */
+  box-sizing: border-box;    
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); 
+}
+
+/* ----------------------------
+   TITLE + SUBTITLE
+-----------------------------*/
+.weather h1 {
+  color: #ebfffc;
+  font-size: 28px;
+  text-align: center;
+}
+
+.subtitle {
+  color: #ebfffc;
+  font-size: 15px;
+  margin-top: -20px;  
+  margin-bottom: 20px;
+  font-weight: 300;   
+  letter-spacing: 1px; 
+}
+
+/* ----------------------------
+   SEARCH BAR
+-----------------------------*/
+.search-bar {
+  display: flex;              
+  align-items: center;        
+  gap: 12px;                  
+  margin-bottom: 20px;
+  width: 100%;                
+  justify-content: center;    
+}
+
+.search-bar input {
+  flex: 1;                    
+  height: 50px;
+  border: none;
+  outline: none;
+  border-radius: 40px;       
+  padding-left: 20px;
+  color: #626262;
+  background: #ebfffc;
+  font-size: 16px;
+  min-width: 0;               
+}
+
+.search-bar img {
+  width: 45px;
+  padding: 12px;
+  border-radius: 50%;         
+  background: #ebfffc;
+  cursor: pointer;
+  transition: transform 0.2s ease; 
+}
+
+.search-bar img:hover {
+  transform: scale(1.05);    
+}
+
+/* ----------------------------
+   WEATHER ICON + DATA
+-----------------------------*/
+.weather-icon {
+  width: 130px;
+  margin: 20px 0;
+}
+
+.temperature {
+  color: #fff;
+  font-size: 70px;
+  line-height: 1;
+}
+
+.location {
+  color: #C4E1E6;
+  font-size: 32px;
+  text-align: center;
+}
+
+/* ----------------------------
+   EXTRA WEATHER DETAILS
+   (humidity + wind speed)
+-----------------------------*/
+.weather-data {
+  width: 100%;
+  margin-top: auto;            
+  color: #fff;
+  display: flex;
+  justify-content: space-between; 
+  gap: 20px;                    
+}
+
+.weather-data .col {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;                   
+  font-size: 20px;
+}
+
+.weather-data .col span {
+  display: block;
+  font-size: 14px;
+  opacity: 0.9;               
+}
+
+.weather-data .col img {
+  width: 24px;
+  margin-top: 6px;            
+}
+
+/* ----------------------------
+   RESPONSIVE (phones)
+-----------------------------*/
+@media (max-width: 500px) {
+  .weather {
+    width: 90vw;               
+    min-height: 500px;
+    padding: 20px;
+  }
+  .temperature {
+    font-size: 60px;
+  }
+  .location {
+    font-size: 28px;
+  }
+}
+
+/* ----------------------------
+   LOADING SPINNER
+-----------------------------*/
+.spinner {
+  border: 5px solid rgba(255, 255, 255, 0.3); 
+  border-top: 5px solid #fff;                 
+  border-radius: 50%;                          
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;         /* Continuous rotation */
+  margin-top: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }           /* Full rotation */
+}
+
+/* ----------------------------
+   DYNAMIC WEATHER MESSAGE
+-----------------------------*/
+.dynamic-message {
+  color: #FFEAEA;
+  font-size: 16px;
+  text-align: center;
+  min-height: 40px;           /* Reserve space to prevent card flicker */
+  max-width: 90%;             /* Prevent long text overflow */
+  overflow-wrap: break-word;  /* Wrap long words */
+  word-break: break-word;     /* Wrap very long words */
+  white-space: normal;        /* Allow multi-line text */
+  transition: opacity 0.5s ease, transform 0.5s ease; 
+  margin: 10px 0;             
+}
+
+.summary{
+  color: #FFDE63;
+  font-weight: 600;
+}
